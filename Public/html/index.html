@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSD LendSync</title>
+<link rel="icon" type="image/png" href="../Images/CSD Lendsync LOGO.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="../css/status.css">
+<link rel="stylesheet" href="../css/login.css">
+<link rel="stylesheet" href="../css/scanner.css">
+<link rel="stylesheet" href="../css/records.css">
+<link rel="stylesheet" href="../css/overview.css">
+<link rel="stylesheet" href="../css/history.css">
+<link rel="stylesheet" href="../css/laptops.css">
+<link rel="stylesheet" href="../css/registered.css">
+</head>
+<body>
+<!-- ══ SIDEBAR OVERLAY & MENU ══ -->
+ 
+<div id="app" style="display:flex;flex-direction:column;min-height:100vh;">
+
+<div class="sidebar-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="topbar-brand">Welcome to CSD LendSync</span>
+  </div>
+</div>
+
+<div class="app-layout">
+<aside class="sidebar">
+  <!-- Sidebar close button (mobile only) -->
+  <button class="sb-close-btn" id="sb-close-btn" onclick="closeSidebar()" aria-label="Close menu">
+    <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path d="M18 6L6 18M6 6l12 12"/>
+    </svg>
+  </button>
+  <!-- -- SIDEBAR LOGOS -- --> 
+  <div class="sb-logos">
+    <div class="logo-circle"><img src="../Images/UCC LOGO.png" alt="UCC Logo" style="width:250%;height:250%;object-fit:cover;"></div>
+    <div class="sb-school"><strong>University of Caloocan City</strong></div>
+  </div>
+  
+  <div class="sb-nav" id="sb-nav">
+
+
+
+    <div class="sb-section-label">Menu</div>
+    <button class="nav-btn active" onclick="showPage('dashboard')" data-page="dashboard">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard
+    </button>
+    <button class="nav-btn" onclick="showPage('status')" data-page="status">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>Status
+    </button>
+
+
+
+
+    <!-- Admin navigation only -->
+
+
+
+    <div id="admin-nav" style="display:none">
+      <div class="sb-divider"></div>
+      <div class="sb-section-label" id="admin-nav-label">Admin</div>
+      <button class="nav-btn" id="nav-login" onclick="showPage('login')">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>Log In
+      </button>
+      <button class="nav-btn" id="nav-logout" onclick="doLogout()" style="display:none">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>Log Out
+      </button>
+      <button class="nav-btn" id="nav-scanner" onclick="showPage('scanner')" data-page="scanner" style="display:none">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>QR Scanner
+      </button>
+      <button class="nav-btn" id="nav-records" onclick="showPage('records')" data-page="records" style="display:none">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/><path d="M9 12h6M9 16h4"/></svg>Records
+      </button>
+      <button class="nav-btn" id="nav-overview" onclick="showPage('overview')" data-page="overview" style="display:none">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Overview
+      </button>
+      <button class="nav-btn" id="nav-history" onclick="showPage('history')" data-page="history" style="display:none">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>History Logs
+      </button>
+      <button class="nav-btn" id="nav-laptops" onclick="showPage('laptops')" data-page="laptops" style="display:none">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Laptops
+      </button>
+      <button class="nav-btn" id="nav-registered" onclick="showPage('registered')" data-page="registered" style="display:none">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><path d="M16 11l2 2 4-4"/></svg>Register
+      </button>
+    </div>
+  </div>
+  <div class="sb-user">
+    <div class="user-avatar"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+    <div style="min-width:0;">
+      <div class="user-name" id="sb-uname">Public</div>
+      <div class="user-role" id="sb-urole"></div>
+      <div class="user-id" id="sb-uid"></div>
+    </div>
+  </div>
+</aside>
+
+<div class="main-content">
+
+
+
+
+<!-- ══ DASHBOARD PAGE ══ -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-inner">
+      <div style="background:var(--green-dark);border-radius:var(--radius);padding:28px;margin-bottom:24px;text-align:center;">
+        <div style="width:220px;height:220px;background:#ffffff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;overflow:hidden;">
+          <img src="../Images/CSD Lendsync LOGO.png" alt="Logo" style="width:200px;height:200px;object-fit:cover;">
+        </div>
+        <div style="font-size:30px;font-weight:800;color:#fff;letter-spacing:.06em;">CSD LENDSYNC</div>
+        <div style="font-size:15px;color:rgba(255,255,255,.5);margin-top:4px;font-style:italic;">A QR CODE–BASED Laptop Borrowing and Monitoring System</div>
+      </div>
+<!-- -- STATISTICS GRID -- -->   <div class="stat-grid">
+        <div class="stat-card"><svg class="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><div class="stat-label">Total Units</div><div class="stat-value" id="d-total">0</div><div class="stat-sub">Laptops</div></div>
+        <div class="stat-card"><svg class="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="stat-label">Available</div><div class="stat-value" id="d-avail">0</div><div class="stat-sub">Laptops</div></div>
+        <div class="stat-card"><svg class="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="stat-label">Borrowed</div><div class="stat-value red" id="d-borrow">0</div><div class="stat-sub">Laptops</div></div>
+      </div>
+      <div class="section-card">
+        <div class="section-card-title">Laptop Units — Availability</div>
+        <div class="laptop-grid" id="dash-grid"></div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+<!-- ══ STATUS PAGE ══ -->
+  <div class="page" id="page-status">
+    <div class="page-inner">
+      <div class="page-title">Status</div>
+      <div class="section-card" style="padding:0;">
+        <table class="data-table"><thead><tr><th>Unit #</th><th>Student ID</th><th>Time Borrowed</th><th>Duration</th><th>Status</th></tr></thead><tbody id="status-tbody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+
+
+<!-- ══ LOGIN PAGE ══ -->
+  <div class="page" id="page-login">
+    <div class="login-wrap">
+<!-- -- LOGIN FORM CARD -- -->    <div class="login-card">
+        <div class="login-form-side">
+          <!-- Logo shown only on mobile (side panel is hidden) -->
+          <div class="login-mobile-logo">
+            <img src="../Images/CSD Lendsync LOGO.png" alt="CSD LendSync Logo">
+          </div>
+          <div class="login-logo-text">CSD LendSync</div>
+          <div class="login-sub">University of Caloocan City</div>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('tab-pw',this)">Username & Password</button>
+            <button class="tab-btn" onclick="switchTab('tab-qrlogin',this)">QR Code Scan</button>
+          </div>
+          <!-- Password tab -->
+          <div class="tab-panel active" id="tab-pw">
+            <div class="form-group"><label class="form-label">Username or ID</label><input class="form-input" id="l-user" placeholder="" oninput="document.getElementById('l-err').style.display='none';"/></div>
+            <div class="form-group"><label class="form-label">Password *</label>
+              <div class="input-wrap">
+                <input class="form-input" id="l-pw" type="password" placeholder="* * * * * * * * * " oninput="document.getElementById('l-err').style.display='none';"/>
+                <button class="eye-btn" onclick="togglePw('l-pw')"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="display:block;margin:16px auto 0;" onclick="doLogin()">Log In</button>
+            <div id="l-err" style="color:var(--red);font-size:.75rem;margin-top:8px;display:none;">Invalid credentials. Try again.</div>
+          </div>
+
+          <!-- QR Scan tab -->
+          <div class="tab-panel" id="tab-qrlogin">
+            <p style="font-size:.72rem;color:var(--text-muted);margin-bottom:10px;">Scan your Admin QR code with the camera.</p>
+            <select class="cam-select" id="login-cam-select"><option value="">Loading cameras…</option></select>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <button class="btn btn-primary btn-sm" id="login-cam-start" onclick="startLoginQR()" style="flex:1;">▶ Start Camera</button>
+              <button class="btn btn-outline btn-sm" id="login-cam-stop" onclick="stopLoginQR()" style="display:none;flex:1;">■ Stop</button>
+            </div>
+            <div class="qr-reader-wrap"><div id="login-qr-reader"></div></div>
+            <div id="l-qr-err" style="color:var(--red);font-size:.75rem;margin-top:6px;display:none;">Admin ID not found.</div>
+          </div>
+
+        </div>
+        <div class="login-side">
+           <div><img src="../Images/CSD Lendsync LOGO.png" style="width: 300px; height: 300px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<!-- ══ QR SCANNER PAGE ══ -->
+  <div class="page" id="page-scanner">
+      <div class="page-inner">
+        <div class="page-title">QR Scanner</div>
+        <div class="admin-badge"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Issuing Admin:</span><strong id="scanner-admin-name"></strong></div>
+        <div class="scanner-wrap">
+<!-- -- SCANNER CONTROL PANEL -- -->       <div class="scanner-card">
+            <select class="cam-select" id="scan-cam-select"><option value="">Loading cameras…</option></select>
+            <!-- Camera control buttons -->
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="scan-start-btn" onclick="startScanner()" style="flex:1;">▶ Start Camera</button>
+              <button class="btn btn-outline btn-sm" id="scan-stop-btn" onclick="stopScanner()" style="display:none;flex:1;">■ Stop</button>
+              <!-- #4 Torch button -->
+              <button class="btn btn-outline btn-sm btn-icon" id="scan-torch-btn" onclick="toggleTorch()" title="Toggle flashlight" style="display:none;" aria-label="Toggle flashlight">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 2h8l-1 7h-6L8 2z"/><path d="M9 9l-4 13h10L11 9"/><line x1="12" y1="15" x2="12" y2="18"/></svg>
+              </button>
+              <!-- #6 Flip camera button -->
+              <button class="btn btn-outline btn-sm btn-icon" id="scan-flip-btn" onclick="flipCamera()" title="Switch camera" style="display:none;" aria-label="Switch camera">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 013.51 15"/></svg>
+              </button>
+            </div>
+            <!-- #5 Scan overlay wrap -->
+            <div class="qr-reader-wrap">
+              <div id="qr-reader"></div>
+              <div class="scan-overlay" aria-hidden="true">
+                <div class="scan-frame">
+                  <span class="sf-tl"></span><span class="sf-tr"></span>
+                  <span class="sf-bl"></span><span class="sf-br"></span>
+                  <div class="scan-line"></div>
+                </div>
+              </div>
+            </div>
+            <div class="manual-section">
+              <label>Manual Input (Student ID)</label>
+              <div class="manual-row">
+                <input class="form-input" id="manual-id" placeholder="e.g 20250264-S"/>
+                <button class="btn btn-primary" onclick="processManual()">Process</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+  </div>
+
+
+
+
+<!-- ══ RECORDS PAGE ══ -->
+  <div class="page" id="page-records">
+    <div class="page-inner">
+      <div class="page-title">Records</div>
+      <div class="action-bar">
+        <div class="search-bar">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input placeholder="Search by Student ID or code…" id="rec-search" oninput="renderRecords()"/>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <div class="filter-pills" style="margin:0;">
+            <button class="fpill active" onclick="setRecFilter('ALL',this)">All</button>
+            <button class="fpill" onclick="setRecFilter('OUT',this)">Borrowed</button>
+            <button class="fpill" onclick="setRecFilter('IN',this)">Returned</button>
+          </div>
+          <div id="rec-sa-actions" style="display:none;gap:8px;">
+
+            <button class="btn btn-danger btn-sm" onclick="clearAllRecords()">
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Clear All Records
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="section-card" style="padding:0;">
+        <table class="data-table"><thead><tr><th>Code</th><th>Student ID</th><th>Unit #</th><th>Action</th><th>Issued By</th><th>Received By</th><th>Borrowed</th><th>Returned</th></tr></thead><tbody id="rec-tbody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+
+
+<!-- ══ OVERVIEW PAGE ══ -->
+  <div class="page" id="page-overview">
+    <div class="page-inner">
+      <div class="page-title">Overview</div>
+      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat-card"><svg class="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="stat-label">Available</div><div class="stat-value" id="ov-avail">0</div><div class="stat-sub">Laptops</div></div>
+        <div class="stat-card"><svg class="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="stat-label">Active Borrowed</div><div class="stat-value red" id="ov-borrow">0</div><div class="stat-sub">Laptops</div></div>
+        <div class="stat-card"><svg class="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M9 15l-5-5 5-5"/><path d="M4 10h11a5 5 0 010 10h-1"/></svg><div class="stat-label">Returned Today</div><div class="stat-value" id="ov-returned">0</div><div class="stat-sub">Today</div></div>
+        <div class="stat-card"><svg class="stat-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg><div class="stat-label">Registered Admins</div><div class="stat-value" id="ov-admins">0</div><div class="stat-sub">Users</div></div>
+      </div>
+    </div>
+  </div>
+
+<!-- ══ HISTORY LOGS PAGE ══ -->
+  <div class="page" id="page-history">
+    <div class="page-inner">
+      <div class="page-title">History Logs</div>
+      <div class="section-card" style="padding:0;">
+        <table class="data-table"><thead><tr><th>Unit #</th><th>Student ID</th><th>Time Borrowed</th><th>Issued By</th><th>Time Returned</th><th>Received By</th></tr></thead><tbody id="hist-tbody"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<!-- ══ LAPTOPS PAGE ══ -->
+  <div class="page" id="page-laptops">
+    <div class="page-inner">
+      <div class="page-title">Laptops</div>
+      <div class="section-card">
+        <div class="section-card-title">Fleet Size Manager</div>
+        <div id="sa-fleet-ctrl">
+          <div class="fleet-stepper">
+            <button class="stepper-btn minus" onclick="adjustFleet(-1)">−</button>
+            <div><div class="stepper-count" id="fleet-count">10</div><div class="stepper-label">Units</div></div>
+            <button class="stepper-btn plus" onclick="adjustFleet(1)">+</button>
+          </div>
+        </div>
+        <div class="fleet-info" id="fleet-info"></div>
+        <div class="fleet-dots" id="fleet-dots"></div>
+      </div>
+      <div class="section-card" style="padding:0;">
+        <table class="data-table"><thead><tr><th>Unit #</th><th>Status</th><th>Student ID</th><th>Borrowed</th><th>Actions</th></tr></thead><tbody id="laptops-tbody"></tbody></table>
+      </div>
+    </div>
+
+  </div>
+
+
+
+<!-- ══ REGISTERED ADMINS PAGE ══ -->
+  <div class="page" id="page-registered">
+    <div class="page-inner">
+      <div class="page-title">Register</div>
+      <div class="action-bar">
+        <div class="search-bar">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input placeholder="Search by Name or ID…" id="reg-search" oninput="renderRegistered()"/>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-danger btn-sm" onclick="bulkRemove()">
+            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Remove
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="openRegModal()">
+            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Register
+          </button>
+        </div>
+      </div>
+      <div class="section-card" style="padding:0;overflow-x:auto;">
+        <table class="data-table"><thead><tr><th><input type="checkbox" id="reg-check-all" onchange="toggleAllChecks(this)"></th><th>Admin  ID</th><th>Full Name</th><th>Status / Role</th><th>Year &; Section</th><th>Actions</th><th>Registered on:</th></tr></thead><tbody id="reg-tbody"></tbody></table>
+      </div>
+    </div>
+
+  </div>
+
+
+<!-- ══ SHARED FOOTER ══ -->
+<footer id="main-footer">
+  <div class="footer-left">University of Caloocan City<br>Biglang Awa Street, Cor 11th Ave Catleya, Caloocan, 1400 Metro Manila, Philippines<br>8528-4654</div>
+</footer>
+</div>
+</div>
+</div>
+
+
+
+<!-- ══ NOTIFS na dito mga beh ══ -->
+
+
+
+
+<!-- Terms & Conditions TAB -->
+
+
+<div class="modal-overlay" id="terms-modal">
+  <div class="modal" style="max-width:600px;max-height:90vh;">
+    <div class="modal-header green">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <div class="modal-title">Terms & Conditions</div>
+      <button class="modal-close" onclick="closeModal('terms-modal')">×</button>
+    </div>
+    <div class="modal-body" style="max-height:400px;overflow-y:auto;">
+      <div id="terms-content">
+        <h3 style="margin:0 0 16px 0;font-size:1.1rem;color:var(--green-dark);font-weight:600;">TERMS AND CONDITIONS</h3>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:12px;"><strong>Before continuing kindly read this Terms and Conditions Agreement of CSD LendSync Laptop Borrowing System, as this covers the essential reminders and operational ground for borrowing laptops.</strong></p>
+        
+        <h4 style="font-size:.85rem;margin:20px 0 10px 0;font-weight:600;color:var(--text);">1. User Eligibility and Responsibilities</h4>
+        <ul style="font-size:.75rem;line-height:1.4;margin:8px 0;">
+          <li>• Authorized Access: You must provide valid credentials such as Full Name and Year and Section to reserve or borrow laptop.</li>
+          <li>• Truthful Information: All information provided during the borrowing process must be accurate and up-to-date.</li>
+        </ul>
+
+        <h4 style="font-size:.85rem;margin:20px 0 10px 0;font-weight:600;color:var(--text);">2. Borrowing Rules and Use</h4>
+        <ul style="font-size:.75rem;line-height:1.4;margin:8px 0;">
+          <li>• Authorized Use Only: Laptops are provided for academic or professional purposes. Use for illegal activities, including copyright infringement or unauthorized network access, is strictly prohibited.</li>
+          <li>• Borrow Limitation: student will only be allowed to borrow only one device per day as to keep other devices available for other needing students.</li>
+          <li>• Software Policy: Users shall not install permanent software or modify the Operating System without prior approval. Any data saved locally may be wiped upon return.</li>
+          <li>• Care of Equipment: You are responsible for the physical safety of the laptop. Do not leave the device unattended in public spaces.</li>
+        </ul>
+
+        <h4 style="font-size:.85rem;margin:20px 0 10px 0;font-weight:600;color:var(--text);">3. Due Dates and Returns</h4>
+        <ul style="font-size:.75rem;line-height:1.4;margin:8px 0;">
+          <li>• Timely Return: Equipment must be returned by the specified date and time.</li>
+          <li>• Condition Upon Return: Laptops must be returned in the same condition as they were received.</li>
+        </ul>
+
+        <h4 style="font-size:.85rem;margin:20px 0 10px 0;font-weight:600;color:var(--text);">4. Liability for Loss or Damage</h4>
+        <ul style="font-size:.75rem;line-height:1.4;margin:8px 0;">
+          <li>• Damage Reporting: Any technical issues or physical damage must be reported immediately upon discovery.</li>
+          <li>• Financial Responsibility: In the event of loss, theft, or damage due to negligence, the borrower may be held financially responsible for the full cost of repair or replacement.</li>
+        </ul>
+
+        <h4 style="font-size:.85rem;margin:20px 0 10px 0;font-weight:600;color:var(--text);">5. Limitation of Liability</h4>
+        <p style="font-size:.75rem;line-height:1.4;">Please do remember that the system administrators are not responsible for any data loss occurring during the use of the laptop or for files left on the device after it has been returned.</p>
+
+        <p style="font-size:.75rem;margin-top:20px;border-top:1px solid var(--gray-200);padding-top:12px;color:var(--text-muted);">
+          By clicking "I Agree", you fully acknowledge that you are responsible for the laptop device you borrow. Please return it on time and in good condition to ensure the system remains available for everyone. Thank you.
+        </p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <label style="display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--text);cursor:pointer;flex:1;">
+        <input type="checkbox" id="terms-checkbox" required style="width:16px;height:16px;">
+        <span>I Agree to the Terms & Conditions</span>
+      </label>
+      <button class="btn btn-primary" id="terms-agree-btn" onclick="acceptTerms()" disabled style="min-width:100px;">I Agree</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Borrow NOTIF -->
+
+<div class="modal-overlay" id="borrow-modal">
+  <div class="modal">
+    <div class="modal-header green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="modal-title">Laptop Borrowed Successfully</div></div>
+    <div class="modal-body">
+      <div class="modal-row"><span class="modal-row-label">Student ID:</span><span class="modal-row-value" id="mb-sid"></span></div>
+      <div class="modal-row"><span class="modal-row-label">Unit Assigned:</span><span class="modal-row-value" id="mb-unit"></span></div>
+      <div class="modal-row"><span class="modal-row-label">Time Borrowed:</span><span class="modal-row-value" id="mb-time"></span></div>
+      <div class="modal-row"><span class="modal-row-label">Issued by:</span><span class="modal-row-value" id="mb-admin"></span></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('borrow-modal')">Okay</button></div>
+  </div>
+</div>
+
+
+
+<!-- Return NOTIF -->
+
+<div class="modal-overlay" id="return-modal">
+  <div class="modal">
+    <div class="modal-header blue"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="modal-title">Laptop Returned Successfully</div></div>
+    <div class="modal-body">
+      <div class="modal-row"><span class="modal-row-label">Student ID:</span><span class="modal-row-value" id="mr-sid"></span></div>
+      <div class="modal-row"><span class="modal-row-label">Unit #:</span><span class="modal-row-value" id="mr-unit"></span></div>
+      <div class="modal-row"><span class="modal-row-label">Time Borrowed:</span><span class="modal-row-value" id="mr-tborrow"></span></div>
+      <div class="modal-row"><span class="modal-row-label">Time Returned:</span><span class="modal-row-value" id="mr-treturn"></span></div>
+      <div class="modal-row"><span class="modal-row-label">Duration:</span><span class="modal-row-value" id="mr-dur"></span></div>
+      <div class="modal-row"><span class="modal-row-label">Issued by:</span><span class="modal-row-value" id="mr-admin"></span></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('return-modal')">Okay</button></div>
+  </div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal-overlay" id="error-modal">
+  <div class="modal">
+    <div class="modal-header red"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg><div class="modal-title" id="err-title">Error</div></div>
+    <div class="modal-body" style="text-align:center;padding:24px;"><p id="err-msg" style="font-size:.82rem;color:var(--text-muted);"></p></div>
+    <div class="modal-footer"><button class="btn btn-danger" onclick="closeModal('error-modal')">Done</button></div>
+  </div>
+</div>
+
+
+<!-- Forgot Password TAB  (Login Page - Super Admin) -->
+
+<div class="modal-overlay" id="forgot-pw-modal">
+  <div class="modal">
+    <div class="modal-header green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg><div class="modal-title">Forgot Password</div></div>
+    <div class="modal-body">
+      <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:14px;">Enter your Super Admin ID to reset your password.</p>
+      <div class="form-group"><label class="form-label">Super Admin ID</label><input class="form-input" id="fp-id" placeholder="e.g. SuperAdmin-01"/></div>
+      <div class="form-group"><label class="form-label">New Password *</label><input class="form-input" id="fp-pw" type="password" placeholder="New password"/></div>
+      <div class="form-group"><label class="form-label">Confirm Password *</label><input class="form-input" id="fp-cpw" type="password" placeholder="Confirm password"/></div>
+      <div id="fp-err" style="color:var(--red);font-size:.74rem;display:none;"></div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;">
+      <button class="btn btn-outline" onclick="closeModal('forgot-pw-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitForgotPw()">Reset Password</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Register TAB -->
+
+
+<div class="modal-overlay" id="reg-modal">
+  <div class="modal">
+    <div class="modal-header green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><div class="modal-title">Register Admin</div></div>
+    <div class="modal-body">
+      <p style="font-size:.68rem;color:var(--text-muted);margin-bottom:2px;text-align:center;">University of Caloocan City</p>
+      <div class="form-group"><label class="form-label">Name (Surname, Given Name)</label><input class="form-input" id="rg-name" placeholder="Surname, Given Name"/></div>
+      <div class="form-group"><label class="form-label">Username or ID</label><input class="form-input" id="rg-uid" placeholder="SuperAdmin01 / 2025000-S "/></div>
+        <div class="form-row">
+        <div class="form-group"><label class="form-label">Password *</label>
+          <div class="input-wrap">
+            <input class="form-input" id="rg-pw" type="password" placeholder="* * * * *"/>
+            <button class="eye-btn" onclick="togglePw('rg-pw')"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Confirm Password *</label>
+          <div class="input-wrap">
+            <input class="form-input" id="rg-cpw" type="password" placeholder="* * * * *"/>
+            <button class="eye-btn" onclick="togglePw('rg-cpw')"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Status *</label><input class="form-input" id="rg-status" placeholder="e.g S.A, P.A"/></div>
+        <div class="form-group"><label class="form-label">Role *</label>
+          <select class="form-input" id="rg-role"><option value="Admin">Admin</option><option value="Super Admin">Super Admin</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Year & Section (Optional)</label><input class="form-input" id="rg-ys" placeholder="BSIT-1A"/></div>
+      <div id="rg-err" style="color:var(--red);font-size:.74rem;display:none;margin-top:4px;"></div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;">
+      <button class="btn btn-outline" onclick="closeModal('reg-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitRegister()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Edit Admin TAB -->
+
+
+<div class="modal-overlay" id="edit-admin-modal">
+  <div class="modal">
+    <div class="modal-header green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><div class="modal-title">Edit Admin Info</div></div>
+    <div class="modal-body">
+      <input type="hidden" id="ea-id"/>
+      <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" id="ea-name" placeholder="Surname, Given Name"/></div>
+      <div class="form-group"><label class="form-label">Username / ID</label><input class="form-input" id="ea-uid" placeholder="e.g. admin001"/></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Status</label><input class="form-input" id="ea-status" placeholder="e.g S.A, P.A"/></div>
+        <div class="form-group"><label class="form-label">Year & Section</label><input class="form-input" id="ea-ys" placeholder="e.g BSIT-1A"/></div>
+      </div>
+      <div id="ea-err" style="color:var(--red);font-size:.74rem;display:none;margin-top:4px;"></div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;">
+      <button class="btn btn-outline" onclick="closeModal('edit-admin-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitEditAdmin()">Save Changes</button>
+    </div>
+  </div>
+    </div>
+
+<!-- Success Modal (for admin deletes) -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <div class="modal-header green"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="modal-title" id="success-title">Success</div></div>
+    <div class="modal-body" id="success-msg" style="text-align:center;padding:24px;">Operation completed.</div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('success-modal')">OK</button></div>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+
+<script src="../js/main.js"></script>
+
+</body>
+</html>

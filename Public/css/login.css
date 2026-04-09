@@ -1,0 +1,102 @@
+/* ══ LOGIN PAGE ══ */
+
+.login-outer{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--gray-100);
+}
+.login-wrap{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+}
+.login-card{
+  display:flex;
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow-lg);
+  width:650px;
+  max-width:100%;
+  min-height:420px;
+  isolation:isolate;
+}
+
+.login-form-side{
+  flex:1;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+}
+
+.login-logo-text{
+  font-size:1.3rem;
+  font-weight:800;
+  color:var(--green-dark);
+  letter-spacing:-.02em;
+  text-align:center;
+}
+
+.login-sub{
+  font-size:.72rem;
+  color:var(--text-muted);
+  margin-bottom:28px;
+  text-align:center;
+}
+
+.login-side{
+  background:var(--green-dark);
+  display:flex;
+  width:250px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  padding:30px;
+}
+
+/* Mobile logo — hidden on desktop, shown on mobile */
+.login-mobile-logo{
+  display:none;
+  justify-content:center;
+  margin-bottom:14px;
+}
+
+.login-mobile-logo img{
+  width:72px;
+  height:72px;
+  object-fit:cover;
+  border-radius:50%;
+  border:3px solid var(--green-dark);
+}
+
+@media(max-width:600px){
+  .login-card{
+    flex-direction:column;
+    width:100%;
+    border-radius:14px;
+  }
+
+  /* Hide the decorative side panel */
+  .login-side{
+    display:none !important;
+  }
+
+  /* Show a compact logo at top of form on mobile */
+  
+  .login-mobile-logo{
+    display:flex !important;
+  }
+
+  .login-wrap{
+    padding:16px 12px;
+    padding-top:24px;
+    align-items:flex-start;
+  }
+  .login-form-side{
+    padding:24px 20px;
+  }
+}

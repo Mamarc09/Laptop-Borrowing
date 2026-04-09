@@ -1,0 +1,84 @@
+/* ══ SCANNER PAGE ══ */
+
+.scanner-wrap{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+}
+
+.scanner-card{
+  background:#fff;
+  border-radius:18px;
+  border:1.5px solid var(--gray-200);
+  padding:30px;
+  max-width:520px;
+  width:100%;
+  box-shadow:var(--shadow-lg);
+}
+
+.cam-select{
+  width:100%;
+  padding:8px 12px;
+  border:1.5px solid var(--gray-300);
+  border-radius:8px;
+  font-family:var(--font-main);
+  font-size:.78rem;
+  background:#fff;
+  color:var(--text);
+  outline:none;
+  cursor:pointer;
+  margin-bottom:8px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:100%;
+}
+
+.qr-reader-wrap{
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  background:#000;
+  margin-bottom:10px;
+}
+
+.manual-section{
+  margin-top:16px;
+}
+
+.manual-section label{
+  font-size:.68rem;
+  font-weight:600;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  display:block;
+  margin-bottom:6px;
+}
+
+.manual-row{
+  display:flex;
+  gap:8px;
+}
+
+.manual-row .form-input{
+  flex:1;
+}
+
+
+#qr-reader video,
+#login-qr-reader video {
+  transform: none !important;
+}
+
+@media(max-width:768px){
+  .scanner-wrap{
+    padding:20px 14px;
+  }
+  
+  .scanner-card{
+    padding:20px;
+    min-height:auto;
+  }
+}
