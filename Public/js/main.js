@@ -190,21 +190,36 @@ async function loadCameras() {
 }
 
 /*  LOGIN QR CAMERA  */
-// Starts the camera on the login page so an admin can scan their ID 
+// Starts the camera on the login page so an admin can scan their ID
 // to log in without typing. Once a QR code is successfully scanned, the camera stops.
+// FIX: Added disableFlip, higher resolution videoConstraints, smaller qrbox, and
+// lower fps for better front cam / webcam compatibility.
 function startLoginQR() {
   var cam = document.getElementById('login-cam-select').value;
   if (!cam) { notif('Select a camera first'); return; }
   if (loginQR) stopLoginQR();
   loginQR = new Html5Qrcode('login-qr-reader');
-  loginQR.start(cam, { fps: 5, qrbox: { width: 250, height: 250 } }, function(txt) {
-    // Lock briefly to prevent the same scan from triggering multiple times.
-    if (!state.loginLocked) {
-      state.loginLocked = true;
-      processLoginScan(txt.trim());
-      setTimeout(function() { state.loginLocked = false; }, 3000);
-    }
-  }, function() {}).then(function() {
+  loginQR.start(
+    cam,
+    {
+      fps: 6,
+      qrbox: { width: 200, height: 200 },
+      disableFlip: true,
+      videoConstraints: {
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      }
+    },
+    function(txt) {
+      // Lock briefly to prevent the same scan from triggering multiple times.
+      if (!state.loginLocked) {
+        state.loginLocked = true;
+        processLoginScan(txt.trim());
+        setTimeout(function() { state.loginLocked = false; }, 3000);
+      }
+    },
+    function() {}
+  ).then(function() {
     document.getElementById('login-cam-start').style.display = 'none';
     document.getElementById('login-cam-stop').style.display = 'flex';
   }).catch(function(e) {
@@ -651,6 +666,15 @@ function getBestCamId(devs) {
   return devs[0].id;
 }
 
+// Detects whether the selected camera is a front-facing / user-facing camera
+// by inspecting the option label text in the dropdown.
+function isFrontCam(camId) {
+  var sel = document.getElementById('scan-cam-select');
+  var opt = sel ? sel.querySelector('option[value="' + camId + '"]') : null;
+  var label = opt ? opt.textContent.toLowerCase() : '';
+  return label.includes('front') || label.includes('user') || label.includes('face');
+}
+
 function updateTorchSupport() {
   // Check if torch is likely supported (has environment cam)
   Html5Qrcode.getCameras().then(function(devs) {
@@ -668,6 +692,11 @@ function updateTorchSupport() {
 
 // Starts the main QR scanner. Auto-stops after a successful scan to prevent
 // duplicate processing, then passes the scanned value to processStudentId().
+// FIX: disableFlip stops the mirrored-frame confusion on front cams and webcams.
+//      videoConstraints requests 720p so the decoder has enough pixels to work with.
+//      aspectRatio removed — forcing a square crop fights the camera's native ratio
+//      and reduces effective resolution. qrbox shrunk to 200px for faster decode lock.
+//      fps lowered to 8 to give each frame more processing time on weaker cameras.
 function startScanner() {
   var camId = document.getElementById('scan-cam-select').value;
   if (!camId || camId === '') {
@@ -682,12 +711,15 @@ function startScanner() {
   
   scannerQR = new Html5Qrcode('qr-reader');
   
-  // Try deviceId first, fallback to facingMode constraints for better front cam support
   var config = {
-    fps: 10,
-    qrbox: { width: 250, height: 250 },
-    aspectRatio: 1.0,
-    disableFlip: false
+    fps: 8,
+    qrbox: { width: 200, height: 200 },
+    disableFlip: true,
+    videoConstraints: {
+      width: { ideal: 1280 },
+      height: { ideal: 720 },
+      facingMode: isFrontCam(camId) ? 'user' : 'environment'
+    }
   };
   
   scannerQR.start(
@@ -719,7 +751,7 @@ function startScanner() {
       if (v && v.srcObject) scannerStream = v.srcObject;
     }, 1000);
     
-    notif('Scanner ready! Hold QR code steady.');
+    notif('Scanner ready! Hold QR code 15–25cm away and keep it steady.');
   }).catch(function(e) {
     console.error('startScanner error:', e);
     notif('Camera start failed: ' + (e || 'Unknown error. Try another camera.'));
